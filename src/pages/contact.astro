@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const subject = encodeURIComponent(`[문의] 문의 유형을 입력하세요`);
+const body = encodeURIComponent(
+  ['문의 유형(제품 / 협업 / 사업 / 기타):', '이름 또는 소속:', '회신받을 이메일:', '문의 내용:', ''].join('\n'),
+);
+const mailtoHref = `mailto:${site.contact.email}?subject=${subject}&body=${body}`;
+---
+
+<BaseLayout title="문의" description="on company 제품, 협업, 사업 관련 문의 방법을 안내합니다.">
+  <h1>문의</h1>
+  <p>제품, 협업, 사업 관련 문의는 이메일로 받습니다. {site.contact.responseTime}</p>
+
+  <p class="actions">
+    <a class="button" href={mailtoHref}>문의 메일 작성</a>
+  </p>
+
+  <section class="section" aria-labelledby="direct">
+    <h2 id="direct">연락처</h2>
+    <dl class="facts">
+      <dt>이메일</dt>
+      <dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+      <dt>웹사이트</dt>
+      <dd><a href={site.url}>{site.domain}</a></dd>
+      {site.company.location && (<><dt>소재지</dt><dd>{site.company.location}</dd></>)}
+    </dl>
+    {site.contact.links.length > 0 && (
+      <ul class="contact-list">
+        {site.contact.links.map((l) => (
+          <li><a href={l.href} rel="noopener noreferrer" target="_blank">{l.label}<span class="visually-hidden"> (새 창)</span></a></li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="format">
+    <h2 id="format">문의 형식</h2>
+    <p>아래 항목을 함께 적어 주시면 더 빠르게 답변드릴 수 있습니다.</p>
+    <div class="inquiry-template">
+      <ul>
+        <li>문의 유형: 제품 / 협업 / 사업 / 기타</li>
+        <li>이름 또는 소속</li>
+        <li>회신받을 이메일</li>
+        <li>문의 내용</li>
+      </ul>
+    </div>
+    <p class="meta">보내 주신 이메일 주소와 내용은 문의 응대 목적으로만 사용합니다.</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const orgFacts = [
+  { label: '회사', value: site.company.legalName },
+  { label: '제품', value: `${site.product.name} (${site.product.tagline})` },
+  { label: '현재 단계', value: site.company.stage },
+  { label: '설립', value: site.company.foundedYear },
+  { label: '소재지', value: site.company.location },
+  { label: '도메인', value: site.domain },
+].filter((f) => f.value);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="eyebrow">{site.name}</p>
+    <h1>프리랜서 기획자를 위한 협업 플랫폼</h1>
+    <p class="lead">
+      {site.name}는 프리랜서 기획자가 클라이언트, 협업자와 기획 업무를 한곳에서 진행하도록 돕는 협업 플랫폼을 만듭니다.
+    </p>
+    <p class="actions">
+      <a class="button" href="/contact/">문의하기</a>
+      <a class="button button-ghost" href="/about/">회사 소개</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="company">
+    <h2 id="company">회사 현황</h2>
+    <dl class="facts">
+      {orgFacts.map((f) => (
+        <>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="cta">
+    <h2 id="cta">문의</h2>
+    <p>
+      제품, 협업, 사업 관련 문의는 <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>로 보내 주세요.
+    </p>
+  </section>
+</BaseLayout>
