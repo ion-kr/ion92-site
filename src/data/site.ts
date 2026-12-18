@@ -8,7 +8,7 @@ export const site = {
   description: 'On은 서울에서 활동하는 프리랜서 기획자입니다. 기획이 필요한 프로젝트가 있다면 협업을 요청해 주세요.',
   ogImage: '/og.png',
   company: {
-    legalName: 'On',
+    legalName: 'On Studio',
     business: '프리랜서 기획',
     foundedYear: '2026',
     location: '서울',
@@ -31,5 +31,5 @@ export const site = {
     { label: '소개', href: '/about/' },
     { label: '협업 요청', href: '/contact/' },
   ],
-  footer: '© 2026 On. All rights reserved.',
+  footer: '© 2026 On Studio. All rights reserved.',
 };
