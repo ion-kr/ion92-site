@@ -2,19 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 
-const subject = encodeURIComponent(`[문의] 문의 유형을 입력하세요`);
+const subject = encodeURIComponent('[협업 요청] 프로젝트 이름');
 const body = encodeURIComponent(
-  ['문의 유형(제품 / 협업 / 사업 / 기타):', '이름 또는 소속:', '회신받을 이메일:', '문의 내용:', ''].join('\n'),
+  ['요청 유형(협업 요청 / 사업 제안 / 기타):', '이름 또는 소속:', '회신받을 이메일:', '프로젝트 개요와 희망 일정:', ''].join('\n'),
 );
 const mailtoHref = `mailto:${site.contact.email}?subject=${subject}&body=${body}`;
 ---
 
-<BaseLayout title="문의" description="on company 제품, 협업, 사업 관련 문의 방법을 안내합니다.">
-  <h1>문의</h1>
-  <p>제품, 협업, 사업 관련 문의는 이메일로 받습니다. {site.contact.responseTime}</p>
+<BaseLayout title="협업 요청" description="프리랜서 기획자 On에게 협업을 요청하는 방법을 안내합니다.">
+  <h1>협업 요청</h1>
+  <p>협업 요청과 문의는 이메일로 받습니다. {site.contact.responseTime}</p>
 
   <p class="actions">
-    <a class="button" href={mailtoHref}>문의 메일 작성</a>
+    <a class="button" href={mailtoHref}>협업 요청 메일 작성</a>
   </p>
 
   <section class="section" aria-labelledby="direct">
@@ -35,17 +35,17 @@ const mailtoHref = `mailto:${site.contact.email}?subject=${subject}&body=${body}
     )}
   </section>
 
-  <section class="section" aria-labelledby="format">
-    <h2 id="format">문의 형식</h2>
+  <section class="section section-plain" aria-labelledby="format">
+    <h2 id="format">요청 형식</h2>
     <p>아래 항목을 함께 적어 주시면 더 빠르게 답변드릴 수 있습니다.</p>
     <div class="inquiry-template">
       <ul>
-        <li>문의 유형: 제품 / 협업 / 사업 / 기타</li>
+        <li>요청 유형: 협업 요청 / 사업 제안 / 기타</li>
         <li>이름 또는 소속</li>
         <li>회신받을 이메일</li>
-        <li>문의 내용</li>
+        <li>프로젝트 개요와 희망 일정</li>
       </ul>
     </div>
-    <p class="meta">보내 주신 이메일 주소와 내용은 문의 응대 목적으로만 사용합니다.</p>
+    <p class="meta">보내 주신 이메일 주소와 내용은 요청 응대 목적으로만 사용합니다.</p>
   </section>
 </BaseLayout>

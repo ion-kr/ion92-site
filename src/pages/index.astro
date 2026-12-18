@@ -4,43 +4,51 @@ import { site } from '../data/site';
 
 const orgFacts = [
   { label: '회사', value: site.company.legalName },
-  { label: '제품', value: `${site.product.name} (${site.product.tagline})` },
-  { label: '현재 단계', value: site.company.stage },
+  { label: '창업자', value: site.founder.name },
+  { label: '업종', value: site.company.business },
   { label: '설립', value: site.company.foundedYear },
   { label: '소재지', value: site.company.location },
   { label: '도메인', value: site.domain },
 ].filter((f) => f.value);
+
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <p class="eyebrow">{site.name}</p>
-    <h1>프리랜서 기획자를 위한 협업 플랫폼</h1>
-    <p class="lead">
-      {site.name}는 프리랜서 기획자가 클라이언트, 협업자와 기획 업무를 한곳에서 진행하도록 돕는 협업 플랫폼을 만듭니다.
-    </p>
-    <p class="actions">
-      <a class="button" href="/contact/">문의하기</a>
-      <a class="button button-ghost" href="/about/">회사 소개</a>
-    </p>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div>
+      <span class="badge">프리랜서 기획자</span>
+      <h1 id="hero-heading">안녕하세요, 기획자 On입니다.<span class="accent">협업을 요청해 주세요.</span></h1>
+      <p class="lead">
+        {site.name}은 서울에서 활동하는 프리랜서 기획자입니다. 기획이 필요한 프로젝트가 있다면 편하게 협업을 요청해 주세요.
+      </p>
+      <p class="actions">
+        <a class="button" href="/contact/">협업 요청하기</a>
+        <a class="button button-ghost" href="/about/">소개 보기</a>
+      </p>
+    </div>
+    <div class="chat-panel" aria-hidden="true">
+      <div class="chat-head"><img src="/favicon.svg" alt="" width="40" height="40" /><span>On</span></div>
+      <p class="bubble bubble-in">안녕하세요! 기획 협업 가능할까요?</p>
+      <p class="bubble bubble-out">네, 편하게 요청해 주세요 :)</p>
+      <p class="bubble-typing"><i></i><i></i><i></i></p>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="company">
     <h2 id="company">회사 현황</h2>
-    <dl class="facts">
+    <ul class="fact-cards">
       {orgFacts.map((f) => (
-        <>
-          <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
-        </>
+        <li class="fact-card">
+          <span class="label">{f.label}</span>
+          <span class="value">{f.value}</span>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
-  <section class="section" aria-labelledby="cta">
-    <h2 id="cta">문의</h2>
-    <p>
-      제품, 협업, 사업 관련 문의는 <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>로 보내 주세요.
-    </p>
+  <section class="section section-plain" aria-labelledby="cta">
+    <h2 id="cta">협업 요청</h2>
+    <p>기획이 필요한 프로젝트가 있다면 메일로 편하게 보내 주세요.</p>
+    <a class="mail-link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
   </section>
 </BaseLayout>
