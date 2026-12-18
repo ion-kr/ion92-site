@@ -1,7 +1,7 @@
 // Single source of site-wide facts. Legal name is used only in metadata (JSON-LD), not shown on the page.
 export const site = {
   name: 'ON',
-  legalName: 'On Studio',
+  legalName: 'Onism',
   domain: 'ion92.cloud',
   url: 'https://ion92.cloud',
   title: 'ON | Service Planner',
