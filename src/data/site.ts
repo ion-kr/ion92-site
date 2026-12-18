@@ -1,35 +1,30 @@
-// 사이트 전역 사실 정보의 단일 원천입니다.
-// 빈 문자열('')인 항목은 화면에 표시되지 않습니다. 사실 확인 후 채우세요.
+// Single source of site-wide facts. Legal name is used only in metadata (JSON-LD), not shown on the page.
 export const site = {
-  name: 'On',
+  name: 'ON',
+  legalName: 'On Studio',
   domain: 'ion92.cloud',
   url: 'https://ion92.cloud',
-  title: 'On | 프리랜서 기획자',
-  description: 'On은 서울에서 활동하는 프리랜서 기획자입니다. 기획이 필요한 프로젝트가 있다면 협업을 요청해 주세요.',
+  title: 'ON | Service Planner',
+  description:
+    'ON is a service planner. We shape ideas, build demo‑ready prototypes up to an MVP, and keep collaborating.',
   ogImage: '/og.png',
-  company: {
-    legalName: 'On Studio',
-    business: '프리랜서 기획',
-    foundedYear: '2026',
-    location: '서울',
-    entityType: '',
-    stage: '',
-  },
-  founder: {
-    name: '이온',
-    role: '창업자',
-    bio: '1년 경력 기획자',
-    links: [] as { label: string; href: string }[],
-  },
+  foundedYear: '2026',
+  tagline: 'Service Planner',
+  about:
+    'We turn ideas into concrete plans, build demo‑ready prototypes up to an MVP, and keep collaborating after launch.',
+  steps: [
+    { title: 'Shape the idea', text: 'Turn a rough idea into a concrete plan.' },
+    { title: 'Build the MVP', text: 'Develop a prototype you can demo.' },
+    { title: 'Keep collaborating', text: 'Iterate together, continuously.' },
+  ],
   contact: {
+    name: 'Ion',
     email: 'me@ion92.cloud',
-    responseTime: '영업일 기준 2일 이내에 답변드립니다.',
-    links: [] as { label: string; href: string }[],
   },
   nav: [
-    { label: '홈', href: '/' },
-    { label: '소개', href: '/about/' },
-    { label: '협업 요청', href: '/contact/' },
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
   ],
-  footer: '© 2026 On Studio. All rights reserved.',
+  footer: '© 2026 ON',
 };

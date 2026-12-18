@@ -1,106 +1,101 @@
 ---
 import { site } from '../data/site';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.title;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL('/', Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
-const current = Astro.url.pathname;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: site.name,
+  legalName: site.legalName,
   url: site.url,
   email: site.contact.email,
   description: site.description,
-  ...(site.company.foundedYear && { foundingDate: site.company.foundedYear }),
-  ...(site.contact.links.length > 0 && { sameAs: site.contact.links.map((l) => l.href) }),
+  foundingDate: site.foundedYear,
 };
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#e0f1ff" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
 
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content={site.name} />
-    <meta name="generator" content="Astro" />
 
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" hreflang="ko" href={canonical} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={site.name} />
 
-    <!-- JSON-LD Schema -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <a class="skip-link" href="#home">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href="#home" aria-label="ON, back to top">
           <img src="/logo.svg" alt="ON" width="78" height="36" />
         </a>
-        <nav aria-label="주 메뉴">
+        <nav aria-label="Primary">
           <ul class="nav-list">
             {site.nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
-              </li>
+              <li><a href={item.href} data-nav>{item.label}</a></li>
             ))}
           </ul>
         </nav>
       </div>
     </header>
-    <main id="main" class="container">
+    <main>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-inner">
-          <p>{site.footer}</p>
-          <p>
-            <a href={site.url}>{site.domain}</a> ·
-            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-          </p>
-        </div>
+        <p>{site.footer}</p>
       </div>
     </footer>
+
+    <script>
+      // Mark the nav link of the section currently in view.
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
+      const byId = new Map(links.map((a) => [a.getAttribute('href')?.slice(1) ?? '', a]));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+          }
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      byId.forEach((_, id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    </script>
   </body>
 </html>
