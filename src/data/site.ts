@@ -13,7 +13,7 @@ export const site = {
   about:
     'We turn ideas into concrete plans, build demo‑ready prototypes up to an MVP, and keep collaborating after launch.',
   steps: [
-    { title: 'Shape the idea', text: 'Turn a rough idea into a concrete plan.' },
+    { title: 'Shape the idea', text: 'Market research and planning documents, sped up with AI/ML.' },
     { title: 'Build the MVP', text: 'Develop a prototype you can demo.' },
     { title: 'Keep collaborating', text: 'Iterate together, continuously.' },
   ],
