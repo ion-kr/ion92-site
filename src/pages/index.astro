@@ -106,9 +106,9 @@ import { site } from '../data/site';
         <h2 id="contact-dialog-title">Request a call</h2>
         <button type="button" class="dialog-close" id="close-contact" aria-label="Close">&times;</button>
       </div>
-      <p class="form-intro">Tell us a little about your idea. We will get back to you by email.</p>
+      <p class="form-intro">Tell us a little about your idea. We will get back to you by phone.</p>
       <label>Name<input name="name" type="text" maxlength="100" autocomplete="name" required /></label>
-      <label>Email<input name="email" type="email" maxlength="200" autocomplete="email" required /></label>
+      <label>Phone<span class="phone-field"><span class="phone-prefix" aria-hidden="true">010</span><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="12345678" autocomplete="tel-local" aria-label="Phone number, last 8 digits after 010" required /></span></label>
       <label>Message<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
       <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>

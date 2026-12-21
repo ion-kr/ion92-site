@@ -2,7 +2,7 @@ const dialog = document.getElementById('contact-dialog');
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
 const submit = document.getElementById('submit-contact');
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\d{8}$/;
 let requestId = null; // reused across retries so the sheet never gets a duplicate row
 
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
@@ -12,11 +12,13 @@ document.getElementById('open-contact').addEventListener('click', () => dialog.s
 document.getElementById('close-contact').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
+form.elements.phone.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8); });
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   if (!data.name.trim() || !data.message.trim()) return setStatus('Please fill in your name and message.', 'error');
-  if (!EMAIL_RE.test(data.email.trim())) return setStatus('Please enter a valid email address.', 'error');
+  if (!PHONE_RE.test(data.phone)) return setStatus('Please enter the 8 digits after 010.', 'error');
 
   requestId = requestId || newId();
   submit.disabled = true;
@@ -31,7 +33,7 @@ form.addEventListener('submit', async (e) => {
     if (!res.ok || !result || result.ok !== true) throw new Error('failed');
     form.reset();
     requestId = null;
-    setStatus('Thank you! Your request was received. We will reply by email soon.', 'success');
+    setStatus('Thank you! Your request was received. We will contact you by phone soon.', 'success');
   } catch {
     setStatus('Something went wrong. Your message is kept; please try again or email us.', 'error');
   } finally {

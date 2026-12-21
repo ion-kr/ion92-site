@@ -206,3 +206,7 @@ a:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 12p
 .form-status { min-height: 1.4em; font-weight: 600; color: var(--ink-soft); }
 .form-status[data-kind='error'] { color: #c0264f; }
 .form-status[data-kind='success'] { color: var(--sky-deep); }
+.phone-field { display: flex; align-items: stretch; border: 2px solid var(--sky-line); border-radius: 16px; overflow: hidden; background: var(--white); }
+.phone-field:focus-within { border-color: var(--sky); }
+.phone-prefix { display: grid; place-items: center; padding: 0 1rem; background: var(--sky-wash); color: var(--sky-deep); font-weight: 800; }
+.contact-form .phone-field input { flex: 1; min-width: 0; border: 0; border-radius: 0; }

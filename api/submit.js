@@ -1,6 +1,6 @@
 // Vercel Function: validates a contact request and forwards it to the Apps Script web app.
-const LIMITS = { name: 100, email: 200, message: 2000 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LIMITS = { name: 100, message: 2000 };
+const PHONE_RE = /^\d{8}$/; // last 8 digits; the 010 prefix is added here
 const ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 
 const reply = (res, status, body) => res.status(status).json(body);
@@ -17,20 +17,20 @@ export default async function handler(req, res) {
   // Honeypot: bots fill the hidden field. Pretend success without storing.
   if (typeof body.website === 'string' && body.website !== '') return reply(res, 200, { ok: true });
 
-  const { requestId, name, email, message } = body;
-  for (const [key, value] of Object.entries({ name, email, message })) {
+  const { requestId, name, phone, message } = body;
+  for (const [key, value] of Object.entries({ name, message })) {
     if (typeof value !== 'string' || !value.trim() || value.length > LIMITS[key]) {
       return reply(res, 400, { ok: false, error: `invalid_${key}` });
     }
   }
-  if (!EMAIL_RE.test(email.trim())) return reply(res, 400, { ok: false, error: 'invalid_email' });
+  if (typeof phone !== 'string' || !PHONE_RE.test(phone)) return reply(res, 400, { ok: false, error: 'invalid_phone' });
   if (typeof requestId !== 'string' || !ID_RE.test(requestId)) return reply(res, 400, { ok: false, error: 'invalid_request_id' });
 
   try {
     const upstream = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token: FORM_TOKEN, requestId, name: name.trim(), email: email.trim(), message: message.trim() }),
+      body: JSON.stringify({ token: FORM_TOKEN, requestId, name: name.trim(), phone: `010-${phone.slice(0, 4)}-${phone.slice(4)}`, message: message.trim() }),
       redirect: 'follow',
     });
     const result = upstream.ok ? await upstream.json().catch(() => null) : null;

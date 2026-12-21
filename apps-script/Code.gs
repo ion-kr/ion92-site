@@ -1,6 +1,6 @@
 // Google Apps Script web app: receives contact requests from the Vercel function
 // and appends one row per request ID. Script properties required: SHEET_ID, FORM_TOKEN.
-var HEADERS = ['Received at', 'Request ID', 'Name', 'Email', 'Message'];
+var HEADERS = ['Received at', 'Request ID', 'Name', 'Phone', 'Message'];
 
 function doPost(e) {
   var props = PropertiesService.getScriptProperties();
@@ -23,7 +23,7 @@ function doPost(e) {
       }
     }
     // Prefix with an apostrophe-safe guard so free text is never evaluated as a formula.
-    sheet.appendRow([new Date(), id, safe_(body.name), safe_(body.email), safe_(body.message)]);
+    sheet.appendRow([new Date(), id, safe_(body.name), safe_(body.phone), safe_(body.message)]);
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: 'server_error' });
