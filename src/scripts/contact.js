@@ -1,5 +1,6 @@
 const dialog = document.getElementById('contact-dialog');
 const form = document.getElementById('contact-form');
+const done = document.getElementById('form-done');
 const status = document.getElementById('form-status');
 const submit = document.getElementById('submit-contact');
 const PHONE_RE = /^\d{8}$/;
@@ -8,7 +9,13 @@ let requestId = null; // reused across retries so the sheet never gets a duplica
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
 const setStatus = (text, kind) => { status.textContent = text; status.dataset.kind = kind || ''; };
 
-document.getElementById('open-contact').addEventListener('click', () => dialog.showModal());
+document.getElementById('open-contact').addEventListener('click', () => {
+  done.hidden = true;
+  form.hidden = false;
+  setStatus('', '');
+  dialog.showModal();
+});
+document.getElementById('close-done').addEventListener('click', () => dialog.close());
 document.getElementById('close-contact').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
@@ -33,7 +40,10 @@ form.addEventListener('submit', async (e) => {
     if (!res.ok || !result || result.ok !== true) throw new Error('failed');
     form.reset();
     requestId = null;
-    setStatus('Thank you! Your request was received. We will contact you by phone soon.', 'success');
+    setStatus('', '');
+    form.hidden = true;
+    done.hidden = false;
+    done.querySelector('.done-title').focus();
   } catch {
     setStatus('Something went wrong. Your message is kept; please try again or email us.', 'error');
   } finally {

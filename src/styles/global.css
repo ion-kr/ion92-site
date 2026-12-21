@@ -210,3 +210,9 @@ a:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 12p
 .phone-field:focus-within { border-color: var(--sky); }
 .phone-prefix { display: grid; place-items: center; padding: 0 1rem; background: var(--sky-wash); color: var(--sky-deep); font-weight: 800; }
 .contact-form .phone-field input { flex: 1; min-width: 0; border: 0; border-radius: 0; }
+.form-done { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.5rem 2rem 3rem; text-align: center; font-family: var(--font); }
+.form-done[hidden], .contact-form[hidden] { display: none; }
+.form-done .dialog-head { align-self: stretch; }
+.done-mark { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--pink); color: var(--ink); font-size: 2rem; font-weight: 800; }
+.done-title { font-size: 1.75rem; font-weight: 800; outline: none; }
+.done-text { color: var(--ink-soft); font-weight: 500; max-width: 20rem; text-wrap: balance; }
