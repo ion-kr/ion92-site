@@ -6,7 +6,7 @@ export const site = {
   url: 'https://ion92.cloud',
   title: 'ON | Service Planning with AI/ML',
   description:
-    'ON. is a Seoul-based freelance service-planning studio. We use AI/ML to speed up market research and planning documents, build demo-ready prototypes up to an MVP, and keep iterating after launch.',
+    'ON. is a Seoul-based freelance service-planning studio. We use AI/ML to speed up market research and planning documents, build demo-ready prototypes up to an MVP, and keep iterating once your product is live.',
   ogImage: '/og.png',
   foundedYear: '2026',
   foundedLabel: 'December 2026',
@@ -14,7 +14,7 @@ export const site = {
   intro:
     'ON. helps startups and small teams turn ideas into clear plans and working prototypes, using AI/ML to move faster from research to MVP.',
   location: { city: 'Seoul', country: 'Korea', countryCode: 'KR' },
-  launch: { label: 'Web service launching February 5, 2027', date: '2027-02-05' },
+  operating: { label: 'Operating since December 2026 · accepting projects' },
   services: [
     {
       title: 'Market research',
@@ -44,19 +44,39 @@ export const site = {
   steps: [
     { title: 'Shape the idea', text: 'We research the market and structure your idea into planning documents, sped up with AI/ML.' },
     { title: 'Build the prototype', text: 'We develop a demo-ready prototype and take it up to an MVP.' },
-    { title: 'Keep iterating', text: 'After launch we keep improving the service together with your team.' },
+    { title: 'Keep iterating', text: 'Once your product is live we keep improving the service together with your team.' },
   ],
   about: {
     lead: 'ON. is a freelance service-planning studio based in Seoul, Korea, founded in December 2026.',
-    body: 'We are a small team of one to ten people. Our service is used through a web browser, and its launch is planned for February 5, 2027. We work in marketing and advertising and API-related projects.',
+    body: 'We are a small team of one to ten people serving businesses, mainly startups and small teams, with freelance service planning. Our service is used through a web browser. We have been operating since December 2026, are early-stage, and are accepting projects.',
     founder: { name: 'Ion', role: 'Founder & CEO', text: 'Ion founded ON. and leads its service planning work.' },
     facts: [
       { label: 'Company', value: 'ON.' },
       { label: 'Founded', value: 'December 2026' },
       { label: 'Location', value: 'Seoul, Korea' },
       { label: 'Team size', value: '1–10' },
-      { label: 'Industry', value: 'Marketing & advertising, APIs' },
+      { label: 'Industry', value: 'Professional services (service planning consulting)' },
+      { label: 'Customers', value: 'Businesses: startups and small teams' },
+      { label: 'Stage', value: 'Early-stage, accepting projects' },
+      { label: 'Operating since', value: 'December 2026' },
     ],
+  },
+  industry: 'Professional services (service planning consulting)',
+  knowsAbout: ['Service planning', 'Market research', 'Prototyping and MVP development', 'AI/ML-assisted planning'],
+  deliverables: {
+    title: 'What you get',
+    lead: 'Concrete outputs you can use, share, and build on.',
+    items: [
+      'A market research summary that organizes the landscape around your idea',
+      'A structured concept: who it is for, what it does, and what to build first',
+      'A clear planning document your team can work from',
+      'A demo-ready prototype, developed step by step up to an MVP',
+      'Collaboration once your product is live to keep improving the service',
+    ],
+  },
+  approach: {
+    title: 'Our approach: AI/ML with a person in charge',
+    text: 'We use AI/ML to speed up the groundwork, such as gathering and organizing market information and drafting planning documents. A person reviews every output and makes the decisions, so the speed of AI/ML never replaces judgment.',
   },
   contact: {
     name: 'Ion',

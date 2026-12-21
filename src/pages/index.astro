@@ -9,7 +9,7 @@ import { site } from '../data/site';
     <img class="hero-logo" src="/logo.svg" alt="" width="312" height="144" />
     <p class="hero-tagline">{site.tagline}</p>
     <p class="hero-intro">{site.intro}</p>
-    <p class="hero-est">{site.launch.label}</p>
+    <p class="hero-est">{site.operating.label}</p>
     <a class="button hero-cta" href="/#contact">Get in touch</a>
     <a class="scroll-hint" href="#services" aria-label="Scroll to Services"><span></span></a>
   </section>
@@ -29,7 +29,21 @@ import { site } from '../data/site';
     </div>
   </section>
 
-  <section id="clients" class="panel panel-tight panel-tint" aria-labelledby="clients-title">
+  <section id="deliverables" class="panel panel-tight" aria-labelledby="deliverables-title">
+    <div class="container">
+      <h2 id="deliverables-title" class="section-title">{site.deliverables.title}</h2>
+      <p class="section-lead">{site.deliverables.lead}</p>
+      <ul class="card-grid">
+        {site.deliverables.items.map((d) => (
+          <li class="step-card"><p>{d}</p></li>
+        ))}
+      </ul>
+      <h3 class="about-lead">{site.approach.title}</h3>
+      <p class="section-lead">{site.approach.text}</p>
+    </div>
+  </section>
+
+  <section id="clients"class="panel panel-tight panel-tint" aria-labelledby="clients-title">
     <div class="container">
       <h2 id="clients-title" class="section-title">Who we work with</h2>
       <p class="section-lead">{site.audience.lead}</p>

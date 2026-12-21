@@ -23,6 +23,8 @@ const jsonLd = {
     addressLocality: site.location.city,
     addressCountry: site.location.countryCode,
   },
+  industry: site.industry,
+  knowsAbout: site.knowsAbout,
   numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 10 },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: site.contact.email },
 };
