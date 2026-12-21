@@ -88,11 +88,11 @@ export const site = {
     { label: 'Services', href: '/#services' },
     { label: 'Process', href: '/#process' },
     { label: 'About', href: '/#about' },
-    { label: 'Portfolio', href: '/portfolio/' },
+    { label: 'Portfolio', href: '/#portfolio' },
     { label: 'Contact', href: '/#contact' },
   ],
   footerLinks: [
-    { label: 'Portfolio', href: '/portfolio/' },
+    { label: 'Portfolio', href: '/#portfolio' },
     { label: 'Privacy Policy', href: '/privacy/' },
     { label: 'Terms of Use', href: '/terms/' },
   ],
