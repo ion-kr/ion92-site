@@ -58,7 +58,8 @@ a:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 12p
 
 /* Panels: each section fills the viewport below the sticky header */
 .panel { min-height: calc(100svh - var(--header-h)); display: flex; align-items: center; justify-content: center; padding-block: 5rem; text-align: center; }
-.panel-about { background: var(--sky-wash); }
+.panel-tint { background: var(--sky-wash); }
+.panel-tight { min-height: auto; padding-block: 5rem; }
 
 .section-title { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2rem; }
 
@@ -95,7 +96,40 @@ a:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 12p
 
 .site-footer { padding-block: 1.5rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; font-weight: 500; border-top: 1px solid var(--sky-line); }
 
+/* Sections added for services, process, about, legal */
+.hero-intro { margin-top: 1rem; max-width: 36rem; padding-inline: 1.25rem; color: var(--ink-soft); font-weight: 500; text-wrap: balance; }
+.hero-cta { margin-top: 1.5rem; }
+.section-lead { max-width: 40rem; margin: 0 auto 1.5rem; color: var(--ink-soft); font-weight: 500; }
+.card-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; text-align: left; list-style: none; }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.panel-tint .step-card { background: var(--white); }
+.step-num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: 0.75rem; border-radius: 50%; background: var(--pink); color: var(--ink); font-weight: 800; }
+.fact-list { margin: 2rem auto 0; max-width: 36rem; display: grid; gap: 0.5rem; text-align: left; }
+.fact-list div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; border-radius: 16px; background: var(--white); }
+.fact-list dt { color: var(--ink-soft); font-weight: 600; }
+.fact-list dd { margin: 0; font-weight: 700; text-align: right; }
+.founder-card { margin: 2rem auto 0; max-width: 36rem; padding: 1.75rem; border-radius: var(--radius); background: var(--white); border: 2px solid var(--sky-line); }
+.founder-role { color: var(--sky-deep); font-weight: 700; }
+.contact-loc { color: var(--ink-soft); font-weight: 600; }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin-bottom: 0.5rem; }
+.footer-nav a { color: var(--ink-soft); font-weight: 600; text-decoration: none; }
+.footer-nav a:hover { color: var(--ink); text-decoration: underline; }
+.legal { max-width: 44rem; padding-block: 4rem; }
+.legal h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; }
+.legal h2 { margin-top: 2rem; margin-bottom: 0.5rem; font-size: 1.25rem; font-weight: 800; }
+.legal p, .legal li { color: var(--ink-soft); font-weight: 500; }
+.legal ul { list-style: disc; padding-left: 1.5rem; }
+.legal a { color: var(--sky-deep); font-weight: 700; }
+.legal-meta { margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+@media (max-width: 64rem) {
+  .nav-list a { padding: 0.4rem 0.6rem; font-size: 0.875rem; }
+}
 @media (max-width: 48rem) {
+  .card-grid, .card-grid-3 { grid-template-columns: 1fr; }
+  .nav-list { gap: 0; }
+  .nav-list a { padding: 0.4rem 0.4rem; font-size: 0.8rem; }
+  .brand img { height: 1.5rem; }
   .step-list { grid-template-columns: 1fr; }
   .contact-card { padding: 2rem 1.5rem; width: 100%; }
   .button { word-break: break-all; }

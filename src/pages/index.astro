@@ -8,16 +8,18 @@ import { site } from '../data/site';
     <h1 id="home-title" class="visually-hidden">{site.name} {site.tagline}</h1>
     <img class="hero-logo" src="/logo.svg" alt="" width="312" height="144" />
     <p class="hero-tagline">{site.tagline}</p>
-    <p class="hero-est">Est. {site.foundedYear}</p>
-    <a class="scroll-hint" href="#about" aria-label="Scroll to About"><span></span></a>
+    <p class="hero-intro">{site.intro}</p>
+    <p class="hero-est">{site.launch.label}</p>
+    <a class="button hero-cta" href="/#contact">Get in touch</a>
+    <a class="scroll-hint" href="#services" aria-label="Scroll to Services"><span></span></a>
   </section>
 
-  <section id="about" class="panel panel-about" aria-labelledby="about-title">
+  <section id="services" class="panel panel-tight" aria-labelledby="services-title">
     <div class="container">
-      <h2 id="about-title" class="section-title">About</h2>
-      <p class="about-lead">{site.about}</p>
-      <ul class="step-list">
-        {site.steps.map((s) => (
+      <h2 id="services-title" class="section-title">Services</h2>
+      <p class="section-lead">AI/ML helps us move faster on the groundwork, so planning time goes into decisions.</p>
+      <ul class="card-grid">
+        {site.services.map((s) => (
           <li class="step-card">
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -27,12 +29,59 @@ import { site } from '../data/site';
     </div>
   </section>
 
-  <section id="contact" class="panel panel-contact" aria-labelledby="contact-title">
+  <section id="clients" class="panel panel-tight panel-tint" aria-labelledby="clients-title">
+    <div class="container">
+      <h2 id="clients-title" class="section-title">Who we work with</h2>
+      <p class="section-lead">{site.audience.lead}</p>
+      <ul class="card-grid card-grid-3">
+        {site.audience.points.map((p) => (
+          <li class="step-card"><p>{p}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" class="panel panel-tight" aria-labelledby="process-title">
+    <div class="container">
+      <h2 id="process-title" class="section-title">How we work</h2>
+      <ol class="card-grid card-grid-3 process-list">
+        {site.steps.map((s, i) => (
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" class="panel panel-tight panel-tint" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title" class="section-title">About</h2>
+      <p class="about-lead">{site.about.lead}</p>
+      <p class="section-lead">{site.about.body}</p>
+      <dl class="fact-list">
+        {site.about.facts.map((f) => (
+          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+        ))}
+      </dl>
+      <div class="founder-card">
+        <p class="contact-name">{site.about.founder.name}</p>
+        <p class="founder-role">{site.about.founder.role}</p>
+        <p>{site.about.founder.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="panel panel-tight" aria-labelledby="contact-title">
     <div class="container">
       <h2 id="contact-title" class="section-title">Contact</h2>
       <div class="contact-card">
         <p class="contact-name">{site.contact.name}</p>
+        <p class="founder-role">{site.contact.role}</p>
         <a class="button" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        <p class="contact-loc">{site.location.city}, {site.location.country}</p>
       </div>
     </div>
   </section>

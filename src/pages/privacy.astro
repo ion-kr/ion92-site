@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Privacy Policy | ${site.name}`} description="How ON. handles personal information on this website: no data collection, no cookies, contact by email only.">
+  <article class="legal container">
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Last updated: {site.legalUpdated}</p>
+
+    <h2>Summary</h2>
+    <p>This website is a static information site. It has no accounts, forms, or tracking. We do not collect personal data through the website itself.</p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not use cookies.</li>
+      <li>We do not use analytics, advertising, or tracking tools.</li>
+      <li>We do not run contact forms or store visitor information in a database.</li>
+    </ul>
+
+    <h2>Contact by email</h2>
+    <p>The only way to reach us is by email at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. If you write to us, we receive your email address and whatever you include in your message. We use it only to reply to you and to discuss the work you ask about. We do not sell or share it for marketing.</p>
+
+    <h2>Retention and your requests</h2>
+    <p>We keep correspondence only as long as needed to handle your request or the resulting project. You can ask us at any time to access or delete your emails by writing to the same address.</p>
+
+    <h2>Hosting</h2>
+    <p>Like any website, the server that delivers these pages may keep standard technical access logs (such as IP address and requested page) for security and operations. We do not use these logs to identify individual visitors.</p>
+
+    <h2>Changes</h2>
+    <p>If this changes, for example if we add a form or analytics, we will update this page before doing so.</p>
+
+    <h2>Contact</h2>
+    <p>{site.legalName}, {site.location.city}, {site.location.country}. Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </article>
+</BaseLayout>

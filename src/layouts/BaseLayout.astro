@@ -3,7 +3,9 @@ import { site } from '../data/site';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
-const canonical = new URL('/', Astro.site);
+interface Props { title?: string; description?: string; }
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -13,7 +15,16 @@ const jsonLd = {
   url: site.url,
   email: site.contact.email,
   description: site.description,
-  foundingDate: site.foundedYear,
+  foundingDate: '2026-12',
+  logo: new URL('/logo.svg', Astro.site).toString(),
+  founder: { '@type': 'Person', name: site.contact.name, jobTitle: site.contact.role },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.location.city,
+    addressCountry: site.location.countryCode,
+  },
+  numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 10 },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: site.contact.email },
 };
 ---
 
@@ -25,8 +36,8 @@ const jsonLd = {
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
 
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content={site.name} />
 
@@ -38,8 +49,8 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
@@ -47,17 +58,17 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#home">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="ON, back to top">
+        <a class="brand" href="/" aria-label="ON, back to top">
           <img src="/logo.svg" alt="ON" width="78" height="36" />
         </a>
         <nav aria-label="Primary">
@@ -69,19 +80,23 @@ const jsonLd = {
         </nav>
       </div>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
       <div class="container">
-        <p>{site.footer}</p>
+        <nav aria-label="Legal" class="footer-nav">
+          {site.footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        </nav>
+        <p>{site.footer} · {site.location.city}, {site.location.country}</p>
       </div>
     </footer>
 
     <script>
       // Mark the nav link of the section currently in view.
       const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
-      const byId = new Map(links.map((a) => [a.getAttribute('href')?.slice(1) ?? '', a]));
+      const byId = new Map(links.map((a) => [a.getAttribute('href')?.split('#')[1] ?? '', a]));
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {

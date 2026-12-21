@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Terms of Use | ${site.name}`} description="Terms for using the ON. website.">
+  <article class="legal container">
+    <h1>Terms of Use</h1>
+    <p class="legal-meta">Last updated: {site.legalUpdated}</p>
+
+    <h2>About this website</h2>
+    <p>This website is operated by {site.legalName}, based in {site.location.city}, {site.location.country}. It provides general information about our service-planning work. By using it you agree to these terms.</p>
+
+    <h2>Information only</h2>
+    <p>Content on this site is provided for information and is not an offer, quote, or contract. Services are agreed separately with each client, in writing, by email. Our web service is planned to launch on February 5, 2027; details may change before then.</p>
+
+    <h2>Intellectual property</h2>
+    <p>The ON. name, logo, text, and design of this website belong to {site.legalName} unless stated otherwise. Please do not copy or reuse them without permission.</p>
+
+    <h2>Acceptable use</h2>
+    <p>Please do not attempt to disrupt the website, gain unauthorized access to it, or use it for unlawful purposes.</p>
+
+    <h2>No warranty and limitation of liability</h2>
+    <p>The website is provided "as is". We try to keep it accurate and available but do not guarantee this. To the extent permitted by law, we are not liable for losses arising from use of the website.</p>
+
+    <h2>Privacy</h2>
+    <p>See our <a href="/privacy/">Privacy Policy</a> for how we handle information.</p>
+
+    <h2>Governing law and changes</h2>
+    <p>These terms are governed by the laws of the Republic of Korea. We may update them by posting a new version on this page.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+  </article>
+</BaseLayout>
