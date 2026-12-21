@@ -185,3 +185,24 @@ a:focus-visible { outline: var(--focus); outline-offset: 4px; border-radius: 12p
 @media (max-width: 760px) { .pf-split { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem; } }
 .pf-split .pf-kind { margin: 0 0 .5rem; font-size: .9rem; font-weight: 400; color: var(--ink-soft); }
 .pf-split .pf-desc { font-size: .9rem; line-height: 1.7; }
+
+/* Contact request dialog */
+.contact-mail { color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
+.contact-mail:hover { color: var(--ink); }
+.contact-dialog { border: 0; padding: 0; width: min(100% - 2rem, 30rem); border-radius: var(--radius); background: var(--white); color: var(--ink); box-shadow: 0 24px 60px rgba(15, 37, 64, 0.25); }
+.contact-dialog::backdrop { background: rgba(15, 37, 64, 0.45); }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; text-align: left; font-family: var(--font); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; }
+.dialog-head h2 { font-size: 1.5rem; font-weight: 800; }
+.dialog-close { border: 0; background: var(--sky-wash); color: var(--ink); width: 2.25rem; height: 2.25rem; border-radius: 50%; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.dialog-close:hover { background: var(--sky-line); }
+.form-intro { color: var(--ink-soft); font-weight: 500; margin-top: -0.25rem; }
+.contact-form label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 500; padding: 0.7rem 1rem; border: 2px solid var(--sky-line); border-radius: 16px; background: var(--white); color: var(--ink); resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--sky); }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form .button { align-self: flex-start; border: 0; cursor: pointer; font-family: var(--font); font-size: 1rem; }
+.contact-form .button:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
+.form-status { min-height: 1.4em; font-weight: 600; color: var(--ink-soft); }
+.form-status[data-kind='error'] { color: #c0264f; }
+.form-status[data-kind='success'] { color: var(--sky-deep); }
