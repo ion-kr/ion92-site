@@ -1,6 +1,5 @@
 ---
 import { site } from '../data/site';
-import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
 interface Props { title?: string; description?: string; }
@@ -76,7 +75,7 @@ const jsonLd = {
         <nav aria-label="Primary">
           <ul class="nav-list">
             {site.nav.map((item) => (
-              <li><a href={item.href} data-nav>{item.label}</a></li>
+              <li><a href={item.href} data-nav aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
             ))}
           </ul>
         </nav>
