@@ -76,6 +76,7 @@ const jsonLd = {
         const isInternal = arrival === 'back_forward' || (arrival === 'navigate' && document.referrer.startsWith(location.origin));
         if (!isInternal && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('has-intro');
+          history.scrollRestoration = 'manual'; // the intro lands on the hero, so a reload starts at the top
         }
       </script>
     )}

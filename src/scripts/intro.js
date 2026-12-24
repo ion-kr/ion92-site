@@ -40,13 +40,15 @@ async function countUp(output) {
 }
 
 function settle(intro) {
+  scrollTo({ top: 0, behavior: 'instant' }); // browsers may still restore the old position on reload
   const page = document.querySelector('.page');
   const logo = intro.querySelector('.intro-logo');
   const target = document.querySelector('.brand svg').getBoundingClientRect();
-  const pageTop = page.getBoundingClientRect().top;
+  // The header ends up stuck to the top of the viewport, so measure the logo's place inside it.
+  const headerTop = document.querySelector('.site-header').getBoundingClientRect().top;
   const from = logo.getBoundingClientRect();
   const x = target.left - from.left;
-  const y = target.top - pageTop - from.top;
+  const y = target.top - headerTop - from.top;
   const options = { duration: 1150, easing: EASE_SETTLE };
   return Promise.all([
     moveLines(intro, '0%', '-110%'),
@@ -67,9 +69,11 @@ async function play(intro) {
   try {
     await Promise.race([sequence(), skipped]);
   } finally {
+    scrollTo({ top: 0, behavior: 'instant' });
     document.querySelector('.page').getAnimations().forEach((animation) => animation.cancel());
     root.classList.remove('has-intro');
     intro.remove();
+    history.scrollRestoration = 'auto';
   }
 }
 
