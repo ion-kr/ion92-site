@@ -5,7 +5,7 @@ import { site } from '../data/site';
 
 <BaseLayout>
   <section id="home" class="panel panel-home" aria-labelledby="home-title">
-    <h1 id="home-title" class="visually-hidden">{site.name} {site.tagline}</h1>
+    <h1 id="home-title" class="visually-hidden">{site.name} Product Studio. {site.tagline}</h1>
     <img class="hero-logo" src="/logo.svg" alt="" width="312" height="144" />
     <p class="hero-tagline">{site.tagline}</p>
     <p class="hero-intro">{site.intro}</p>
@@ -16,8 +16,8 @@ import { site } from '../data/site';
 
   <section id="services" class="panel panel-tight" aria-labelledby="services-title">
     <div class="container">
-      <h2 id="services-title" class="section-title">Services</h2>
-      <p class="section-lead">AI/ML helps us move faster on the groundwork, so planning time goes into decisions.</p>
+      <h2 id="services-title" class="section-title">What we build</h2>
+      <p class="section-lead">Web services, AI/ML features and automation tools, planned and developed in-house.</p>
       <ul class="card-grid">
         {site.services.map((s) => (
           <li class="step-card">
@@ -92,7 +92,7 @@ import { site } from '../data/site';
     <div class="container pf-split">
       <div class="pf-text">
         <h2 id="portfolio-title" class="section-title">Portfolio</h2>
-        <p class="pf-kind">Mini service</p>
+        <p class="pf-kind">Mini service · in daily use</p>
         <h3 class="pf-name" lang="ko">구내식당봇</h3>
         <p class="pf-desc">No more checking a KakaoTalk channel's profile photo. Every morning, today's cafeteria menu arrives in Slack.</p>
         <p class="pf-desc pf-tech">Tech stack: Node.js, Windows Task Scheduler, Claude CLI, Slack, Google Calendar</p>
