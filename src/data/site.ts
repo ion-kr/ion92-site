@@ -13,6 +13,15 @@ export const site = {
   tagline: 'We build what’s next.',
   intro:
     'ON. is a small product studio in Seoul. We build AI/ML-powered web services and automation tools, from first idea to a running product.',
+  session: {
+    command: '$ on --start',
+    steps: [
+      { label: 'shape the idea', status: 'ok' },
+      { label: 'build prototype', status: 'ok' },
+      { label: 'launch', status: 'ok' },
+      { label: 'keep improving', status: 'running' },
+    ],
+  },
   location: { city: 'Seoul', country: 'Korea', countryCode: 'KR' },
   operating: { label: 'Operating since December 2026 · accepting projects' },
   services: [
@@ -22,7 +31,7 @@ export const site = {
     },
     {
       title: 'AI/ML features',
-      text: 'We add AI/ML to real workflows, such as summarizing, classifying and drafting, so a service does more with less manual work.',
+      text: 'We add AI/ML to real workflows, such as summarizing, classifying and drafting, so a service does more with less manual work. We plan to run these features on existing large language models, using Anthropic’s Claude through Amazon Bedrock.',
     },
     {
       title: 'Automation tools',
@@ -48,16 +57,16 @@ export const site = {
   ],
   about: {
     lead: 'ON. is a product studio based in Seoul, Korea, founded in December 2026.',
-    body: 'We are a small team of one to ten people that plans, builds and runs web services. Our services are used through a web browser, and we use AI/ML where it makes them faster or simpler to use. We have been operating since December 2026, are early-stage, and are accepting projects.',
+    body: 'ON. is a one-person studio that plans, builds and runs web services. Our services are used through a web browser, and we use AI/ML where it makes them faster or simpler to use. We have been operating since December 2026. We have launched our initial product and are iterating on it, and we are accepting projects.',
     founder: { name: 'Ion', role: 'Founder & CEO', text: 'Ion founded ON. and leads product planning and development.' },
     facts: [
       { label: 'Company', value: 'ON.' },
       { label: 'Founded', value: 'December 2026' },
       { label: 'Location', value: 'Seoul, Korea' },
-      { label: 'Team size', value: '1–10' },
+      { label: 'Team size', value: '1 person' },
       { label: 'Industry', value: 'Software (web services and AI/ML)' },
       { label: 'Customers', value: 'Businesses: startups and small teams' },
-      { label: 'Stage', value: 'Early-stage, accepting projects' },
+      { label: 'Stage', value: 'Launched initial product and iterating' },
       { label: 'Operating since', value: 'December 2026' },
     ],
   },
@@ -84,12 +93,10 @@ export const site = {
     email: 'me@ion92.cloud',
   },
   nav: [
-    { label: 'Home', href: '/#home' },
+    { label: 'Portfolio', href: '/#portfolio' },
     { label: 'Services', href: '/#services' },
     { label: 'Process', href: '/#process' },
     { label: 'About', href: '/#about' },
-    { label: 'Portfolio', href: '/#portfolio' },
-    { label: 'Contact', href: '/#contact' },
   ],
   footerLinks: [
     { label: 'Portfolio', href: '/#portfolio' },
@@ -97,5 +104,6 @@ export const site = {
     { label: 'Terms of Use', href: '/terms/' },
   ],
   footer: '© 2026 ON.',
+  privacyUpdated: 'December 24, 2026',
   legalUpdated: 'December 21, 2026',
 };

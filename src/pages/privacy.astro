@@ -3,34 +3,46 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title={`Privacy Policy | ${site.name}`} description="How ON. handles personal information on this website: no data collection, no cookies, contact by email only.">
+<BaseLayout title={`Privacy Policy | ${site.name}`} description="How ON. handles the name, phone number and message you send through the call request form, and your rights over them.">
   <article class="legal container">
     <h1>Privacy Policy</h1>
-    <p class="legal-meta">Last updated: {site.legalUpdated}</p>
+    <p class="legal-meta">Last updated: {site.privacyUpdated}</p>
 
     <h2>Summary</h2>
-    <p>This website is a static information site. It has no accounts, forms, or tracking. We do not collect personal data through the website itself.</p>
+    <p>You can read this website without giving us any personal information. If you use the "Request a call" form or email us, we receive what you send and use it only to answer you and discuss your project.</p>
 
-    <h2>What we do not do</h2>
+    <h2>What we collect</h2>
     <ul>
-      <li>We do not use cookies.</li>
-      <li>We do not use analytics, advertising, or tracking tools.</li>
-      <li>We do not run contact forms or store visitor information in a database.</li>
+      <li>Call request form: your name, phone number and message. All three are required, because we reply by phone. We also record the time of the request and a random request number that prevents duplicate entries.</li>
+      <li>Email: your email address and whatever you include in your message.</li>
     </ul>
+    <p>Please do not include sensitive information, such as ID numbers or health details, in your message.</p>
 
-    <h2>Contact by email</h2>
-    <p>The only way to reach us is by email at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. If you write to us, we receive your email address and whatever you include in your message. We use it only to reply to you and to discuss the work you ask about. We do not sell or share it for marketing.</p>
+    <h2>Why we use it</h2>
+    <p>We use this information to contact you, answer your request and discuss the work you ask about. We do not use it for marketing, and we do not sell it.</p>
 
-    <h2>Retention and your requests</h2>
-    <p>We keep correspondence only as long as needed to handle your request or the resulting project. You can ask us at any time to access or delete your emails by writing to the same address.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep it only as long as needed to handle your request or the resulting project, and then delete it. If a law requires us to keep a record for longer, we keep it for that period only. You can ask us to delete it earlier.</p>
 
-    <h2>Hosting</h2>
-    <p>Like any website, the server that delivers these pages may keep standard technical access logs (such as IP address and requested page) for security and operations. We do not use these logs to identify individual visitors.</p>
+    <h2>Service providers</h2>
+    <p>We do not share your information with third parties for their own use. These providers process it for us so that the website and form can work:</p>
+    <ul>
+      <li>Vercel hosts the website and passes form requests on over an encrypted connection.</li>
+      <li>Google (Apps Script and Google Sheets) stores form requests in our spreadsheet.</li>
+      <li>Zoho provides our email.</li>
+    </ul>
+    <p>Their servers may be outside Korea, so your information may be transferred to and stored in other countries when you submit the form or email us. If you do not want this, please do not use the form or email. You can still read the whole website.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your information, or ask us to stop using it, at any time by writing to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. You can also choose not to give us your information, but then we cannot call you back.</p>
+
+    <h2>Cookies and tracking</h2>
+    <p>We do not use cookies, analytics, advertising or tracking tools. Like any website, the server that delivers these pages may keep standard technical access logs, such as IP address and requested page, for security and operations. We do not use these logs to identify individual visitors.</p>
 
     <h2>Changes</h2>
-    <p>If this changes, for example if we add a form or analytics, we will update this page before doing so.</p>
+    <p>If the way we handle information changes, we will update this page and the date above.</p>
 
     <h2>Contact</h2>
-    <p>{site.legalName}, {site.location.city}, {site.location.country}. Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+    <p>{site.contact.name}, {site.contact.role} of {site.legalName}, is responsible for personal information. {site.location.city}, {site.location.country}. Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
   </article>
 </BaseLayout>

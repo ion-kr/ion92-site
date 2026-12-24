@@ -1,0 +1,14 @@
+---
+import { mark } from '../data/mark';
+import { site } from '../data/site';
+---
+
+<div id="intro" class="intro" aria-hidden="true">
+  <p class="intro-corner intro-top"><span class="intro-clip"><span class="intro-line">Product studio</span></span><span class="intro-clip"><span class="intro-line">Plan, build, run</span></span></p>
+  <svg class="intro-logo" viewBox={mark.viewBox} fill="currentColor">
+    <g class="intro-pass">{mark.pieces.map((d) => <path class="piece" d={d} />)}</g>
+    <g class="intro-land">{mark.pieces.map((d) => <path class="piece" d={d} />)}</g>
+  </svg>
+  <p class="intro-corner intro-left"><span class="intro-clip"><span class="intro-line">{site.location.city}</span></span><span class="intro-clip"><span class="intro-line">{site.location.country}</span></span></p>
+  <p class="intro-corner intro-right"><span class="intro-clip"><span class="intro-line">Loading</span></span><span class="intro-clip"><span class="intro-line" data-count>0%</span></span></p>
+</div>

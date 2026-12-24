@@ -1,9 +1,14 @@
 ---
+import Intro from '../components/Intro.astro';
+import { mark } from '../data/mark';
 import { site } from '../data/site';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string; }
-const { title = site.title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; intro?: boolean; }
+const { title = site.title, description = site.description, intro = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
 const jsonLd = {
@@ -24,7 +29,7 @@ const jsonLd = {
   },
   industry: site.industry,
   knowsAbout: site.knowsAbout,
-  numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 10 },
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: 1 },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: site.contact.email },
 };
 ---
@@ -34,8 +39,8 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0b0d0f" />
+    <meta name="color-scheme" content="dark" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -64,35 +69,59 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {intro && (
+      <script is:inline>
+        // Decide before first paint: play on every arrival or reload, not for links inside the site, deep links or reduced motion.
+        const arrival = performance.getEntriesByType('navigation')[0]?.type ?? 'navigate';
+        const isInternal = arrival === 'back_forward' || (arrival === 'navigate' && document.referrer.startsWith(location.origin));
+        if (!isInternal && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('has-intro');
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {intro && <Intro />}
+    <div class="page">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="ON, back to top">
-          <img src="/logo.svg" alt="ON" width="78" height="36" />
+          <svg viewBox={mark.viewBox} fill="currentColor" aria-hidden="true">{mark.pieces.map((d) => <path d={d} />)}</svg>
+          <span>{site.legalName}</span>
         </a>
-        <nav aria-label="Primary">
+        <nav class="nav-primary" aria-label="Primary">
           <ul class="nav-list">
-            {site.nav.map((item) => (
-              <li><a href={item.href} data-nav aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a></li>
+            {site.nav.map((item, i) => (
+              <li><a href={item.href} data-nav><span class="nav-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{item.label}</a></li>
             ))}
           </ul>
         </nav>
+        <a class="button button-quiet header-cta" href="/#contact">Get in touch</a>
+        <details class="nav-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Menu">
+            <ul>
+              {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+              <li><a href="/#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <nav aria-label="Legal" class="footer-nav">
+      <div class="container footer-inner">
+        <p>{site.footer} · {site.location.city}, {site.location.country}</p>
+        <nav aria-label="Footer" class="footer-nav">
           {site.footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
         </nav>
-        <p>{site.footer} · {site.location.city}, {site.location.country}</p>
       </div>
     </footer>
+    </div>
 
     <script>
       // Mark the nav link of the section currently in view.
@@ -111,6 +140,12 @@ const jsonLd = {
       byId.forEach((_, id) => {
         const el = document.getElementById(id);
         if (el) observer.observe(el);
+      });
+
+      // Close the small-screen menu after choosing a section.
+      const menu = document.querySelector<HTMLDetailsElement>('.nav-menu');
+      menu?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) menu.open = false;
       });
     </script>
   </body>
